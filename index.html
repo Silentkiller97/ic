@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Constitution MCQ Quiz Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      height: fit-content;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 10px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .q-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #d1d5db;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .q-box.correct {
+      background: #22c55e;
+      color: white;
+    }
+
+    .q-box.wrong {
+      background: #ef4444;
+      color: white;
+    }
+
+    .q-box.current {
+      border: 3px solid #2563eb;
+    }
+
+    .main {
+      flex: 1;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .module-select {
+      margin-bottom: 20px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .question {
+      font-size: 22px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .option {
+      display: block;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      background: #f3f4f6;
+    }
+
+    .option.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+
+    .option.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Indian Constitution MCQ Quiz Portal</h1>
+    <p>Select any module and practice MCQs</p>
+  </header>
+
+  <div class="container">
+    <div class="sidebar">
+      <h3>Questions</h3>
+      <div class="question-grid" id="questionGrid"></div>
+    </div>
+
+    <div class="main">
+      <div class="module-select">
+        <select id="moduleSelect">
+          <option value="module1">Module 1 - Birth of Indian Constitution</option>
+          <option value="module2">Module 2 - Rights & Duties</option>
+          <option value="module3">Module 3 - Democracy & Electoral System</option>
+          <option value="module4">Module 4 - Federalism & Identity Politics</option>
+          <option value="module5">Module 5 - Social & Environmental Movements</option>
+        </select>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="controls">
+        <button onclick="prevQuestion()">Previous</button>
+        <button onclick="nextQuestion()">Next</button>
+      </div>
+
+      <div class="score" id="score"></div>
+    </div>
+  </div>
+
+<script>
+const modules = {
+module1: [
+{q:'Who is known as the Father of the Indian Constitution?',o:['Jawaharlal Nehru','B. R. Ambedkar','Rajendra Prasad','Sardar Patel'],a:1},
+{q:'Which Act was the first step taken by British Parliament to regulate East India Company affairs?',o:['Pitt’s India Act','Charter Act 1833','Regulating Act 1773','Government of India Act 1858'],a:2},
+{q:'Who became the first Governor-General of Bengal?',o:['Lord Cornwallis','Warren Hastings','Lord William Bentinck','Lord Canning'],a:1},
+{q:'The Supreme Court at Fort William was established in which year?',o:['1773','1774','1784','1858'],a:1},
+{q:'Pitt’s India Act was passed in:',o:['1773','1784','1813','1833'],a:1},
+{q:'Which Act ended the East India Company as a commercial body?',o:['Charter Act 1813','Charter Act 1833','Government of India Act 1858','Indian Councils Act 1861'],a:1},
+{q:'Who was the first Governor-General of India?',o:['Warren Hastings','Lord Mountbatten','Lord William Bentinck','Lord Canning'],a:2},
+{q:'Which Act introduced open competition for civil services?',o:['Charter Act 1853','Charter Act 1833','Pitt’s India Act','Indian Councils Act 1909'],a:0},
+{q:'Who was the first Viceroy of India?',o:['Lord Curzon','Lord Canning','Lord Ripon','Lord Wellesley'],a:1},
+{q:'The Indian Councils Act of 1909 is also called:',o:['Montford Reforms','Morley-Minto Reforms','August Offer','Cabinet Mission'],a:1},
+{q:'Dyarchy was introduced by which Act?',o:['Government of India Act 1919','Government of India Act 1935','Indian Councils Act 1909','Charter Act 1833'],a:0},
+{q:'Which Act introduced Provincial Autonomy?',o:['Government of India Act 1919','Government of India Act 1935','Indian Independence Act','Pitt’s India Act'],a:1},
+{q:'Who presented the Objective Resolution?',o:['B. R. Ambedkar','Rajendra Prasad','Jawaharlal Nehru','Sardar Patel'],a:2},
+{q:'When did the Constitution come into force?',o:['15 August 1947','26 January 1950','26 November 1949','9 December 1946'],a:1},
+{q:'Who was the President of the Constituent Assembly?',o:['Rajendra Prasad','Nehru','Ambedkar','Patel'],a:0},
+{q:'How many members were originally in the Constituent Assembly?',o:['299','389','395','448'],a:1},
+{q:'The Preamble reflects the:',o:['Judiciary','Objectives of Constitution','Parliament','Election Commission'],a:1},
+{q:'Which Act transferred rule from Company to Crown?',o:['1858 Act','1919 Act','1909 Act','1935 Act'],a:0},
+{q:'Separate electorate for Muslims was introduced by:',o:['1919 Act','1909 Act','1935 Act','1773 Act'],a:1},
+{q:'The Constituent Assembly took how long to draft the Constitution?',o:['1 year','2 years 11 months 18 days','5 years','3 years'],a:1},
+{q:'Which Act introduced bicameralism at the Centre?',o:['1909','1919','1935','1858'],a:1},
+{q:'The Governor-General became Viceroy under:',o:['1919 Act','1858 Act','1833 Act','1773 Act'],a:1},
+{q:'Which Act provided for Federal Court?',o:['1919','1935','1909','1858'],a:1},
+{q:'Who chaired the Drafting Committee?',o:['Rajendra Prasad','Jawaharlal Nehru','B. R. Ambedkar','Sardar Patel'],a:2},
+{q:'Objective Resolution later became:',o:['Fundamental Rights','Directive Principles','Preamble','Schedules'],a:2},
+{q:'How many schedules were originally in Constitution?',o:['8','10','12','14'],a:0},
+{q:'Who was constitutional advisor to Constituent Assembly?',o:['B.N. Rau','K.M. Munshi','Alladi Krishnaswamy','Nehru'],a:0},
+{q:'Which Act introduced direct elections?',o:['1909','1892','1858','1773'],a:0},
+{q:'The Constitution was adopted on:',o:['26 Jan 1950','15 Aug 1947','26 Nov 1949','9 Dec 1946'],a:2},
+{q:'The source of Constitution is reflected in:',o:['Preamble','Schedules','Part III','Part IV'],a:0},
+{q:'Which Act separated legislative and executive functions?',o:['1833','1853','1919','1935'],a:1},
+{q:'Who adopted National Flag?',o:['Parliament','Constituent Assembly','British Govt','Supreme Court'],a:1},
+{q:'The term secularism was added by which amendment?',o:['42nd','44th','52nd','61st'],a:0},
+{q:'The Indian Constitution is:',o:['Rigid','Flexible','Both rigid and flexible','Neither'],a:2},
+{q:'The Preamble contains:',o:['Date of adoption','Fundamental Duties','Emergency powers','Judicial review'],a:0},
+{q:'Which act centralized British India?',o:['1833','1853','1773','1909'],a:0},
+{q:'Who was first Indian in Viceroy’s Executive Council?',o:['B.N. Rau','Satyendra Sinha','Nehru','Ambedkar'],a:1},
+{q:'Which act abolished Board of Control?',o:['1858','1833','1909','1919'],a:0},
+{q:'India became sovereign under:',o:['1935 Act','Indian Independence Act','1919 Act','1909 Act'],a:1},
+{q:'The Constitution initially had how many articles?',o:['395','448','299','250'],a:0},
+{q:'The federal list under 1935 Act had:',o:['54 items','36 items','59 items','100 items'],a:2},
+{q:'Concurrent list under 1935 Act had:',o:['36','54','59','25'],a:0},
+{q:'Residuary powers under 1935 Act vested in:',o:['Parliament','Governor-General','States','Courts'],a:1},
+{q:'Who introduced portfolio system?',o:['1861 Act','1853 Act','1919 Act','1909 Act'],a:0},
+{q:'Who became first Governor-General of Bengal?',o:['Clive','Hastings','Bentinck','Canning'],a:1},
+{q:'The Constitution declares India a:',o:['Monarchy','Sovereign State','Colony','Dominion'],a:1},
+{q:'Which reform is called Montague-Chelmsford?',o:['1909','1919','1935','1858'],a:1},
+{q:'Indian Constitution derives inspiration from:',o:['Only Britain','Only USA','Many sources','Russia only'],a:2},
+{q:'The Constituent Assembly first met on:',o:['26 Jan 1950','9 Dec 1946','15 Aug 1947','26 Nov 1949'],a:1},
+{q:'Which body drafted the Constitution?',o:['Parliament','Constituent Assembly','Supreme Court','Cabinet Mission'],a:1}
+],
+
+module2: [
+{q:'Fundamental Rights are mentioned in which Part?',o:['Part II','Part III','Part IV','Part IVA'],a:1},
+{q:'Articles 12 to 35 deal with:',o:['DPSP','Citizenship','Fundamental Rights','Emergency'],a:2},
+{q:'Right to Equality is under Articles:',o:['12-35','14-18','19-22','25-28'],a:1},
+{q:'Right to Freedom is under Articles:',o:['19-22','23-24','25-28','32-35'],a:0},
+{q:'Which right was removed by 44th Amendment?',o:['Freedom','Property','Religion','Equality'],a:1},
+{q:'Article 300A deals with:',o:['Equality','Property','Religion','Citizenship'],a:1},
+{q:'Fundamental Rights are inspired from:',o:['French Constitution','US Bill of Rights','British Constitution','Russian Constitution'],a:1},
+{q:'Which article provides Right to Constitutional Remedies?',o:['19','21','32','44'],a:2},
+{q:'Untouchability is abolished under:',o:['Article 14','Article 17','Article 21','Article 25'],a:1},
+{q:'Freedom of speech comes under:',o:['Equality','Freedom','Religion','Culture'],a:1},
+{q:'Child labour below 14 in hazardous jobs is prohibited under:',o:['Article 24','Article 19','Article 30','Article 14'],a:0},
+{q:'Freedom of Religion is under Articles:',o:['14-18','19-22','25-28','29-30'],a:2},
+{q:'Cultural and Educational Rights are under:',o:['25-28','29-30','32-35','14-18'],a:1},
+{q:'Who can issue writs?',o:['President','Governor','Courts','Parliament'],a:2},
+{q:'How many Fundamental Duties are there?',o:['10','11','12','14'],a:1},
+{q:'Fundamental Duties were inspired by:',o:['USA','Britain','Former USSR','France'],a:2},
+{q:'Fundamental Duties are in:',o:['Part III','Part IV','Part IVA','Part V'],a:2},
+{q:'Article related to Fundamental Duties:',o:['32','51A','21','44'],a:1},
+{q:'Fundamental Duties were added by:',o:['42nd Amendment','44th Amendment','52nd Amendment','61st Amendment'],a:0},
+{q:'Fundamental Duties are:',o:['Enforceable','Not enforceable','Temporary','Repealed'],a:1},
+{q:'January 6 is celebrated as:',o:['Constitution Day','Republic Day','Fundamental Duties Day','Citizenship Day'],a:2},
+{q:'Swaran Singh Committee recommended:',o:['Emergency','Fundamental Duties','DPSP','Judicial Review'],a:1},
+{q:'Directive Principles are:',o:['Justiciable','Not justiciable','Temporary','Judicial'],a:1},
+{q:'DPSP aim to establish:',o:['Police State','Social welfare state','Military state','Religious state'],a:1},
+{q:'Equal pay for equal work is part of:',o:['FR','DPSP','FD','Schedules'],a:1},
+{q:'Village Panchayats are encouraged by:',o:['DPSP','FR','FD','Preamble'],a:0},
+{q:'Citizenship provisions are in Articles:',o:['1-4','5-11','12-35','51A'],a:1},
+{q:'Article 5 deals with:',o:['Migration','Citizenship at commencement','Foreigners','Parliament'],a:1},
+{q:'India provides:',o:['Double citizenship','Single citizenship','State citizenship','No citizenship'],a:1},
+{q:'Enemy aliens are:',o:['Indian citizens','Foreign diplomats','Citizens of enemy countries','Migrants'],a:2},
+{q:'Article 9 says:',o:['Foreigners can vote','Foreign citizenship cancels Indian citizenship','No migration allowed','President appoints PM'],a:1},
+{q:'Right against exploitation covers:',o:['Slavery','Begar','Human trafficking','All of these'],a:3},
+{q:'Right to equality prohibits discrimination based on:',o:['Religion','Race','Caste','All of these'],a:3},
+{q:'Doctrine of limited government is promoted by:',o:['FR','FD','DPSP','Schedules'],a:0},
+{q:'The Constitution protects minorities through:',o:['DPSP','Cultural rights','Emergency','Ordinances'],a:1},
+{q:'The Constitution guarantees freedom of conscience under:',o:['Right to religion','Right to equality','DPSP','Preamble'],a:0},
+{q:'Fundamental Duties include protecting:',o:['Public property','Forests','National flag','All of these'],a:3},
+{q:'Duty of parents to educate children was added later making duties:',o:['10','11','12','14'],a:1},
+{q:'DPSP are fundamental in:',o:['Judiciary','Governance','Military','Finance'],a:1},
+{q:'Uniform Civil Code is under:',o:['FR','FD','DPSP','Schedules'],a:2},
+{q:'Free legal aid is promoted under:',o:['DPSP','FR','FD','Emergency'],a:0},
+{q:'Citizenship Act was passed in:',o:['1947','1950','1955','1976'],a:2},
+{q:'Magna Carta of Indian Constitution refers to:',o:['Preamble','Part III','Part IV','Schedules'],a:1},
+{q:'Which right protects minorities?',o:['Freedom','Cultural and Educational Rights','Equality','Religion'],a:1},
+{q:'Right to constitutional remedies empowers citizens to approach:',o:['Media','Courts','NGOs','Governor'],a:1},
+{q:'DPSP seek social, economic and political:',o:['Power','Justice','Monarchy','Military'],a:1},
+{q:'The Constitution ensures secularism by:',o:['State religion','Equal respect to all religions','Ban on religion','Monarchy'],a:1},
+{q:'Article 51A is associated with:',o:['Rights','Duties','Citizenship','Emergency'],a:1},
+{q:'The right to vote is:',o:['Fundamental Right','Legal Right','Natural Right','Religious Right'],a:1},
+{q:'The Supreme Court can enforce rights through:',o:['Taxes','Writs','Elections','Bills'],a:1}
+],
+
+module3: [
+{q:'Democracy comes from which language?',o:['Latin','Greek','French','Sanskrit'],a:1},
+{q:'Demos means:',o:['Rule','People','Power','State'],a:1},
+{q:'Kratos means:',o:['Rule','Nation','Citizen','King'],a:0},
+{q:'India follows which democracy?',o:['Presidential','Parliamentary','Direct','Monarchy'],a:1},
+{q:'In democracy supreme power rests with:',o:['King','Army','People','Judges'],a:2},
+{q:'Direct democracy existed in:',o:['India','USA','Ancient Greece','China'],a:2},
+{q:'Presidential democracy has strict separation between:',o:['Judiciary and media','Executive and legislature','People and state','PM and President'],a:1},
+{q:'Parliamentary democracy makes executive accountable to:',o:['Military','Judiciary','Legislature','Governor'],a:2},
+{q:'Consensus democracy relies on:',o:['Violence','Majority vote','Consensus','Dictatorship'],a:2},
+{q:'India is called world’s:',o:['Oldest democracy','Largest democracy','Smallest democracy','Direct democracy'],a:1},
+{q:'Universal Adult Suffrage in India begins at age:',o:['16','18','21','25'],a:1},
+{q:'Rule of law means:',o:['PM above law','No one above law','Judges above law','Army above law'],a:1},
+{q:'Free Press is protected under:',o:['Article 14','Article 19','Article 21','Article 32'],a:1},
+{q:'Independent judiciary protects:',o:['Monarchy','Rule of law','Military','Political parties'],a:1},
+{q:'Secularism means:',o:['State religion','Distance from all religions','Ban religion','Only majority religion'],a:1},
+{q:'Political instability may result from:',o:['Frequent elections','Education','Judiciary','Media'],a:0},
+{q:'Crony capitalism undermines:',o:['Sports','Rule of law','Agriculture','Tourism'],a:1},
+{q:'Populism focuses on:',o:['Long-term reforms','Short-term political gains','Science','Military'],a:1},
+{q:'Lobbying may influence:',o:['Political parties','Climate','Mountains','Sports'],a:0},
+{q:'Democracy protects:',o:['Individual rights','Slavery','Colonialism','Dictatorship'],a:0},
+{q:'Keshavananda Bharati case introduced:',o:['DPSP','Basic Structure doctrine','Emergency','Citizenship'],a:1},
+{q:'S.R. Bommai case related to:',o:['Privacy','Federalism','Property','Trade'],a:1},
+{q:'Maneka Gandhi case strengthened:',o:['Liberty','Taxation','Defence','Trade'],a:0},
+{q:'Puttaswamy judgment declared privacy as:',o:['Legal right','Fundamental right','Directive principle','Custom'],a:1},
+{q:'The Prime Minister is head of:',o:['State','Government','Judiciary','Army'],a:1},
+{q:'Prime Minister is appointed by:',o:['Chief Justice','President','Lok Sabha Speaker','Governor'],a:1},
+{q:'Article 74 provides for:',o:['Emergency','Council of Ministers','Election Commission','Citizenship'],a:1},
+{q:'Council of Ministers is collectively responsible to:',o:['Rajya Sabha','President','Lok Sabha','Governor'],a:2},
+{q:'The PM must command confidence of:',o:['Army','Supreme Court','Lok Sabha majority','Governors'],a:2},
+{q:'Prime Ministerial Government refers to:',o:['Judicial system','Indian parliamentary system','Military rule','Monarchy'],a:1},
+{q:'India has:',o:['Single party system','Multi-party system','No-party system','Two-party system only'],a:1},
+{q:'Free and fair elections are conducted by:',o:['Parliament','Election Commission','Judiciary','Police'],a:1},
+{q:'Popular sovereignty is reflected in:',o:['Schedules','We the People','Judiciary','Federalism'],a:1},
+{q:'Democracy promotes:',o:['Equality','Freedom','Justice','All of these'],a:3},
+{q:'Representative democracy elects:',o:['Kings','Representatives','Army chiefs','Governors'],a:1},
+{q:'Semi-direct democracy uses:',o:['Referendums','Dictatorship','Military','Monarchy'],a:0},
+{q:'Indian democracy faces challenge of:',o:['Fake news','Corruption','Political instability','All of these'],a:3},
+{q:'Accountability in democracy is ensured through:',o:['Legislature','Army','Monarchy','Dictatorship'],a:0},
+{q:'Peaceful transfer of power is feature of:',o:['Dictatorship','Democracy','Colonialism','Military rule'],a:1},
+{q:'Article 75 relates to:',o:['PM and ministers','Judiciary','States','Emergency'],a:0},
+{q:'The President appoints ministers on advice of:',o:['Chief Justice','Governor','Prime Minister','Speaker'],a:2},
+{q:'Prime Minister must be citizen of:',o:['Any country','India','Commonwealth','SAARC'],a:1},
+{q:'The executive in parliamentary system is answerable to:',o:['Media','Legislature','Army','President only'],a:1},
+{q:'Consensus democracy is seen in:',o:['Swiss Cantons','India','China','Russia'],a:0},
+{q:'Free press helps in:',o:['Transparency','Secrecy','Monarchy','Censorship'],a:0},
+{q:'Civil society organisations promote:',o:['Human rights','Corruption','Violence','Colonialism'],a:0},
+{q:'Right to privacy case was decided in:',o:['2017','1975','1994','1973'],a:0},
+{q:'Basic structure doctrine limits:',o:['Judiciary','Amendment powers','Media','Trade'],a:1},
+{q:'No confidence motion can remove:',o:['President','Prime Minister','Judge','Governor'],a:1},
+{q:'India’s democracy reflects:',o:['Authoritarianism','Participation','Colonialism','Feudalism'],a:1}
+],
+
+module4: [
+{q:'Article 1 states India is a:',o:['Federation','Union of States','Confederation','Kingdom'],a:1},
+{q:'Indian Constitution is described as:',o:['Unitary only','Federal with unitary features','Confederation','Military state'],a:1},
+{q:'The word federal is:',o:['Mentioned in Constitution','Not mentioned','Added later','In DPSP'],a:1},
+{q:'Which amendment added integrity to Preamble?',o:['42nd','44th','52nd','61st'],a:0},
+{q:'India has:',o:['Single citizenship','Double citizenship','State citizenship','No citizenship'],a:0},
+{q:'Who appoints Election Commission?',o:['PM','President','Chief Justice','Governor'],a:1},
+{q:'All India Services are recruited by:',o:['State PSC','UPSC','High Court','President'],a:1},
+{q:'India has a:',o:['Separate judiciary','Integrated judiciary','Military judiciary','No judiciary'],a:1},
+{q:'Federalism divides powers between:',o:['Citizens and army','Centre and States','Judges and media','PM and President'],a:1},
+{q:'Union list subjects are controlled by:',o:['States','Centre','Courts','Panchayats'],a:1},
+{q:'Agriculture belongs to:',o:['Union List','State List','Concurrent List','Residuary'],a:1},
+{q:'Education falls under:',o:['Union','State','Concurrent','Emergency'],a:2},
+{q:'Residuary powers belong to:',o:['States','President','Union','Courts'],a:2},
+{q:'Indian federalism emphasizes:',o:['Disunity','Cooperation','Dictatorship','Monarchy'],a:1},
+{q:'Parliament can create new states under:',o:['Judicial order','Constitutional provisions','Military order','Governor rule'],a:1},
+{q:'Emergency provisions can make India:',o:['More federal','Highly centralized','Monarchy','Confederation'],a:1},
+{q:'Planning in India caused:',o:['Decentralization','Centralization','No change','Dictatorship'],a:1},
+{q:'Governor can reserve state bills for:',o:['PM','President','Courts','Army'],a:1},
+{q:'Rajya Sabha can allow Parliament to legislate on:',o:['Union list','State list','Foreign issues','Private issues'],a:1},
+{q:'Article 257 relates to:',o:['Judiciary','Directions to states','Citizenship','Emergency'],a:1},
+{q:'IAS officers are under control of:',o:['State government only','Central government','Private sector','Courts'],a:1},
+{q:'Federalism recognizes:',o:['Diversity','Regional identity','Unity','All of these'],a:3},
+{q:'Centre-state disputes can be resolved by:',o:['Media','Judiciary','Military','NGOs'],a:1},
+{q:'States often demand:',o:['Autonomy','Monarchy','Colonialism','Military rule'],a:0},
+{q:'Federalism in India is influenced by:',o:['Politics','Economy','Society','All of these'],a:3},
+{q:'The Constitution provides for:',o:['Single Constitution','Separate constitutions for states','No constitution','Flexible states'],a:0},
+{q:'The President is elected by:',o:['Only MPs','Electoral college','Judges','Army'],a:1},
+{q:'Defence forces are under:',o:['States','Union Government','Courts','Private groups'],a:1},
+{q:'The federal system helps manage:',o:['Diversity','Regional aspirations','Unity','All of these'],a:3},
+{q:'The Constitution emphasizes:',o:['Unity only','Diversity only','Unity in diversity','Colonialism'],a:2},
+{q:'Economic powers are mainly with:',o:['States','Centre','Courts','NGOs'],a:1},
+{q:'State governments depend financially on:',o:['Foreign aid','Centre','Courts','Media'],a:1},
+{q:'Concurrent list allows laws by:',o:['Only states','Only Parliament','Both Centre and States','Judiciary'],a:2},
+{q:'Indian federalism is sometimes called:',o:['Confederal','Quasi-federal','Unitary monarchy','Military federalism'],a:1},
+{q:'The Constitution aims to preserve:',o:['Unity and integrity','Colonialism','Dictatorship','Monarchy'],a:0},
+{q:'The 42nd Amendment was passed in:',o:['1950','1976','1991','2000'],a:1},
+{q:'Federalism creates:',o:['Vertical division of powers','No powers','Military rule','Single authority'],a:0},
+{q:'The Union List includes:',o:['Police','Defence','Agriculture','Trade only'],a:1},
+{q:'The State List includes:',o:['Foreign affairs','Police','Currency','Railways'],a:1},
+{q:'Parliamentary form reflects:',o:['Responsibility','Monarchy','Military rule','Colonialism'],a:0},
+{q:'Single citizenship promotes:',o:['Division','Unity','Regionalism','Secession'],a:1},
+{q:'Independent judiciary ensures:',o:['Justice','Bias','Military rule','Dictatorship'],a:0},
+{q:'India’s federal system has:',o:['Strong centre','Weak centre','No centre','No states'],a:0},
+{q:'The Governor may recommend:',o:['Dismissal of state govt','Foreign treaties','Judicial review','Elections'],a:0},
+{q:'States have meagre:',o:['Population','Revenue sources','Courts','Languages'],a:1},
+{q:'Planning Commission coordinated:',o:['Sports','Resources','Military','Judiciary'],a:1},
+{q:'Federalism is essential for:',o:['Large diverse countries','Small kingdoms','Dictatorships','Colonies'],a:0},
+{q:'India balances:',o:['Unity and diversity','War and peace','Trade and tax','Army and judiciary'],a:0},
+{q:'The Constitution creates how many sets of government?',o:['One','Two','Three','Four'],a:1},
+{q:'Strong centre was needed after independence because of:',o:['Princely states integration','No population','Monarchy','Lack of states'],a:0},
+{q:'Federalism encourages:',o:['Power sharing','Colonialism','Dictatorship','Violence'],a:0}
+],
+
+module5: [
+{q:'Environmental movement is a type of:',o:['Religious movement','Social movement','Political party','Military action'],a:1},
+{q:'Environmental movements aim to protect:',o:['Forests','Nature','Environment','All of these'],a:3},
+{q:'Social movement term became common in:',o:['18th century','19th century','20th century','21st century'],a:1},
+{q:'Environmental movements involve:',o:['Individuals','Groups','Coalitions','All of these'],a:3},
+{q:'Industrial growth can cause:',o:['Environmental degradation','Balance','Peace','No effect'],a:0},
+{q:'Control over natural resources led to:',o:['Environmental movements','Military rule','Monarchy','Tourism'],a:0},
+{q:'False developmental policies are a cause of:',o:['Economic growth','Environmental movements','Sports','Tourism'],a:1},
+{q:'Directive Principles aim at:',o:['Social reforms','Military expansion','Colonialism','Dictatorship'],a:0},
+{q:'Indian Constitution is:',o:['Shortest','Longest written constitution','Unwritten','Temporary'],a:1},
+{q:'Indian Constitution is both rigid and:',o:['Harsh','Flexible','Weak','Religious'],a:1},
+{q:'Fundamental Rights protect against:',o:['Arbitrary state action','Environment','Tourism','Weather'],a:0},
+{q:'Directive Principles guide:',o:['Citizens','State policies','Media','Army'],a:1},
+{q:'Integrated judiciary means:',o:['Separate courts','Single hierarchy','Military courts','No courts'],a:1},
+{q:'Universal adult franchise starts at age:',o:['16','18','21','25'],a:1},
+{q:'Federal system reflects:',o:['Decentralization','Colonialism','Dictatorship','Monarchy'],a:0},
+{q:'Silent Valley movement took place in:',o:['Karnataka','Kerala','Tamil Nadu','Punjab'],a:1},
+{q:'Silent Valley is located in:',o:['Palghat district','Delhi','Mumbai','Jaipur'],a:0},
+{q:'Chipko Movement started in:',o:['1973','1947','1984','1991'],a:0},
+{q:'Chipko movement began in:',o:['Uttarakhand','Kerala','Punjab','Bihar'],a:0},
+{q:'Chipko means:',o:['To protest','To hug','To plant','To vote'],a:1},
+{q:'Chipko movement opposed:',o:['Mining','Tree felling','Fishing','Roads'],a:1},
+{q:'Bishnoi movement was led by:',o:['Amrita Devi','Anna Hazare','Medha Patkar','Sunderlal Bahuguna'],a:0},
+{q:'Bishnoi movement aimed at:',o:['Forest protection','Trade','Military expansion','Urbanization'],a:0},
+{q:'Anna Andolan began in:',o:['2011','2001','1991','1975'],a:0},
+{q:'Anna Andolan focused on:',o:['Environment','Anti-corruption','Education','Transport'],a:1},
+{q:'The anti-corruption movement was led by:',o:['Anna Hazare','Ambedkar','Nehru','Patel'],a:0},
+{q:'Environmental degradation affects:',o:['Biosphere','Climate','Resources','All of these'],a:3},
+{q:'Environmental awareness spread through:',o:['Media','Education','Campaigns','All of these'],a:3},
+{q:'Fundamental Duties are:',o:['Enforceable','Non-enforceable','Temporary','Repealed'],a:1},
+{q:'Single citizenship promotes:',o:['Division','Unity','Conflict','Regionalism'],a:1},
+{q:'Indian judiciary is independent from:',o:['Executive and legislature','Media','Citizens','NGOs'],a:0},
+{q:'Directive Principles help reduce:',o:['Poverty','Discrimination','Inequality','All of these'],a:3},
+{q:'Universal adult franchise reflects:',o:['Equality','Justice','Democracy','All of these'],a:3},
+{q:'Environmental movements often demand:',o:['Conservation','Justice','Rights','All of these'],a:3},
+{q:'The Constitution includes Fundamental Duties in:',o:['Part IVA','Part III','Part V','Part II'],a:0},
+{q:'Silent Valley campaign included:',o:['BNHS','NBA','KSSP','All of these'],a:3},
+{q:'Chipko movement used methods of:',o:['Violence','Satyagraha','War','Military protest'],a:1},
+{q:'Forest exploitation can cause:',o:['Floods','Landslides','Ecological imbalance','All of these'],a:3},
+{q:'The Constitution reflects values of:',o:['Equality','Justice','Liberty','All of these'],a:3},
+{q:'Environmental movements are examples of:',o:['Collective action','Private trade','Military action','Dictatorship'],a:0},
+{q:'The Constitution contains:',o:['Preamble','Articles','Schedules','All of these'],a:3},
+{q:'Special majority is needed for some:',o:['Elections','Amendments','Bills','Taxes'],a:1},
+{q:'Single hierarchy of courts ensures:',o:['Uniform justice','Bias','Military rule','Regionalism'],a:0},
+{q:'The parliamentary system reflects:',o:['Responsibility','Monarchy','Dictatorship','Colonialism'],a:0},
+{q:'Environmental movements gained momentum after:',o:['1970s','1940s','1920s','1880s'],a:0},
+{q:'Natural calamities may result from:',o:['Deforestation','Environmental imbalance','Industrialization','All of these'],a:3},
+{q:'Bishnoi movement started in:',o:['Rajasthan','Kerala','Punjab','Goa'],a:0},
+{q:'The Constitution aims to ensure:',o:['Justice','Equality','Liberty','All of these'],a:3},
+{q:'Environmental protection is linked with:',o:['Human rights','Social justice','Resources','All of these'],a:3},
+{q:'Environmental movements often oppose:',o:['Resource exploitation','Conservation','Awareness','Justice'],a:0},
+{q:'The Constitution provides for:',o:['Federal system','Parliamentary government','Rights','All of these'],a:3}
+]
+};
+
+let currentModule = 'module1';
+let currentQuestion = 0;
+let answers = {};
+
+function loadQuestion() {
+  const quiz = modules[currentModule];
+  const q = quiz[currentQuestion];
+
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="question">Q${currentQuestion + 1}. ${q.q}</div>
+    ${q.o.map((opt, i) => `
+      <div class="option ${getOptionClass(i)}" onclick="selectAnswer(${i})">
+        ${opt}
+      </div>
+    `).join('')}
+  `;
+
+  renderGrid();
+  updateScore();
+}
+
+function getOptionClass(index) {
+  const quiz = modules[currentModule];
+  const q = quiz[currentQuestion];
+  const selected = answers[currentQuestion];
+
+  if (selected === undefined) return '';
+
+  if (index === q.a) return 'correct';
+  if (index === selected && selected !== q.a) return 'wrong';
+
+  return '';
+}
+
+function selectAnswer(index) {
+  answers[currentQuestion] = index;
+  loadQuestion();
+}
+
+function nextQuestion() {
+  if (currentQuestion < modules[currentModule].length - 1) {
+    currentQuestion++;
+    loadQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    loadQuestion();
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById('questionGrid');
+  grid.innerHTML = '';
+
+  modules[currentModule].forEach((q, i) => {
+    const div = document.createElement('div');
+    div.classList.add('q-box');
+
+    if (answers[i] !== undefined) {
+      if (answers[i] === q.a) {
+        div.classList.add('correct');
+      } else {
+        div.classList.add('wrong');
+      }
+    }
+
+    if (i === currentQuestion) {
+      div.classList.add('current');
+    }
+
+    div.innerText = i + 1;
+    div.onclick = () => {
+      currentQuestion = i;
+      loadQuestion();
+    };
+
+    grid.appendChild(div);
+  });
+}
+
+function updateScore() {
+  const quiz = modules[currentModule];
+  let correct = 0;
+
+  Object.keys(answers).forEach(i => {
+    if (answers[i] === quiz[i].a) correct++;
+  });
+
+  document.getElementById('score').innerText = `Score: ${correct}/${quiz.length}`;
+}
+
+document.getElementById('moduleSelect').addEventListener('change', function() {
+  currentModule = this.value;
+  currentQuestion = 0;
+  answers = {};
+  loadQuestion();
+});
+
+loadQuestion();
+</script>
+</body>
+</html>
